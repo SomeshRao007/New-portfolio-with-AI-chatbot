@@ -3,22 +3,10 @@ import { GoogleGenAI, type LiveServerMessage, Modality, type Blob } from '@googl
 import type { ChatMessage } from '../types';
 import { MicrophoneIcon, XMarkIcon, ChatBubbleOvalLeftEllipsisIcon, PaperAirplaneIcon } from '@heroicons/react/24/solid';
 import { OrbVisualizer } from './OrbVisualizer';
+import { LIVE_MODEL, VOICE_NAME, MAX_HISTORY, MAX_USER_CHARS, MAX_MODEL_CHARS } from '../lib/chat-config';
 
 const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute in milliseconds
 const MAX_REQUESTS = 5; // Max requests per window
-
-// Lazy singleton — only initializes when first called, returns null if key is missing
-let _ai: GoogleGenAI | null = null;
-
-function getAI(): GoogleGenAI | null {
-  // Phase 2 moves Gemini calls to /api — key never ships to the browser
-  const apiKey = undefined as string | undefined;
-  if (!apiKey) return null;
-  if (!_ai) {
-    _ai = new GoogleGenAI({ apiKey });
-  }
-  return _ai;
-}
 
 function decode(base64: string) {
   const binaryString = atob(base64);
@@ -72,13 +60,9 @@ function createBlob(data: Float32Array): Blob {
 
 // --- Component ---
 
-type ChatbotProps = {
-  systemInstruction: string;
-};
-
 const initialMessage: ChatMessage = { role: 'model', text: "Hello! I'm Jarvis. How can I assist you with Somesh's portfolio today?" };
 
-const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
+const Chatbot: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isLive, setIsLive] = useState(false);
   const [isReplying, setIsReplying] = useState(false);
@@ -106,10 +90,11 @@ const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
 
   const stopConversation = useCallback(async () => {
     setStatus('Closing...');
-    if (sessionPromiseRef.current) {
-        const session = await sessionPromiseRef.current;
-        session.close();
-        sessionPromiseRef.current = null;
+    const pendingSession = sessionPromiseRef.current;
+    sessionPromiseRef.current = null;
+    if (pendingSession) {
+        const session = await pendingSession.catch(() => null);
+        session?.close();
     }
     
     if (mediaStreamRef.current) {
@@ -126,14 +111,15 @@ const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
         mediaStreamSourceRef.current = null;
     }
     
-    if (inputAudioContextRef.current && inputAudioContextRef.current.state !== 'closed') {
-        await inputAudioContextRef.current.close();
-        inputAudioContextRef.current = null;
-    }
-    if (outputAudioContextRef.current && outputAudioContextRef.current.state !== 'closed') {
-        await outputAudioContextRef.current.close();
-        outputAudioContextRef.current = null;
-    }
+    nextStartTimeRef.current = 0;
+    audioSourcesRef.current.clear();
+
+    const inputCtx = inputAudioContextRef.current;
+    const outputCtx = outputAudioContextRef.current;
+    inputAudioContextRef.current = null;
+    outputAudioContextRef.current = null;
+    if (inputCtx && inputCtx.state !== 'closed') await inputCtx.close();
+    if (outputCtx && outputCtx.state !== 'closed') await outputCtx.close();
     
     if (analyserRef.current) {
         analyserRef.current.disconnect();
@@ -167,12 +153,6 @@ const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
         return;
     }
 
-    const ai = getAI();
-    if (!ai) {
-      setHistory(prev => [...prev, { role: 'model', text: "⚠️ Jarvis is offline right now." }]);
-      return;
-    }
-
     setIsLive(true);
     setStatus('Connecting...');
 
@@ -180,15 +160,32 @@ const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
     currentOutputTranscriptionRef.current = '';
 
     try {
+      const tokenRes = await fetch('/api/live-token', { method: 'POST' });
+      if (!tokenRes.ok) throw new Error('token request failed');
+      const { token } = await tokenRes.json();
+      const ai = new GoogleGenAI({ apiKey: token, httpOptions: { apiVersion: 'v1alpha' } });
+
       outputAudioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 24000 });
 
       sessionPromiseRef.current = ai.live.connect({
-        model: 'gemini-3.1-flash-live-preview',
+        model: LIVE_MODEL,
         callbacks: {
           onopen: async () => {
             setStatus('Listening...');
             inputAudioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 16000 });
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            let stream: MediaStream;
+            try {
+              stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            } catch {
+              console.error('Microphone access failed');
+              await stopConversation();
+              setHistory(prev => [...prev, { role: 'model', text: "⚠️ Couldn't access the microphone." }]);
+              return;
+            }
+            if (!sessionPromiseRef.current) {
+              stream.getTracks().forEach(t => t.stop());
+              return;
+            }
             mediaStreamRef.current = stream;
             
             mediaStreamSourceRef.current = inputAudioContextRef.current.createMediaStreamSource(stream);
@@ -198,8 +195,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
               const inputData = audioProcessingEvent.inputBuffer.getChannelData(0);
               const pcmBlob = createBlob(inputData);
               sessionPromiseRef.current?.then((session) => {
-                // Send as an array of media chunks to fix listening
-                session.sendRealtimeInput([pcmBlob]);
+                session.sendRealtimeInput({ audio: pcmBlob });
               });
             };
             
@@ -270,23 +266,23 @@ const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
             stopConversation();
           },
           onclose: () => {
-             console.log('Session closed.');
+            stopConversation();
           },
         },
         config: {
             responseModalities: [Modality.AUDIO],
-            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Zephyr' } } },
-            systemInstruction: systemInstruction,
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE_NAME } } },
             inputAudioTranscription: {},
             outputAudioTranscription: {},
         },
       });
+      await sessionPromiseRef.current;
     } catch (error) {
       console.error("Failed to start conversation");
-      setStatus("Error: Couldn't access microphone.");
-      setIsLive(false);
+      await stopConversation();
+      setHistory(prev => [...prev, { role: 'model', text: "⚠️ Jarvis voice is unavailable right now. Try again in a minute." }]);
     }
-  }, [systemInstruction, stopConversation, checkRateLimit]);
+  }, [stopConversation, checkRateLimit]);
   
   const handleTextSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -301,12 +297,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
       return;
     }
 
-    const sanitizedPrompt = prompt.slice(0, 500);
-    const ai = getAI();
-    if (!ai) {
-      setHistory(prev => [...prev, { role: 'model', text: "⚠️ Dayam API keys are so costly, anyways forgot to configure one" }]);
-      return;
-    }
+    const sanitizedPrompt = prompt.slice(0, MAX_USER_CHARS);
 
     setIsReplying(true);
     const currentHistory = [...history, { role: 'user' as const, text: sanitizedPrompt }];
@@ -314,19 +305,17 @@ const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
     setTextInput('');
 
     try {
-          const response = await ai.models.generateContent({
-            model: 'gemini-2.5-flash',
-            contents: currentHistory.map(msg => ({ role: msg.role, parts: [{ text: msg.text }] })),
-            config: {
-                systemInstruction: systemInstruction
-            }
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: currentHistory.slice(-MAX_HISTORY).filter(m => m.text).map(({ role, text }) => ({ role, text: text.slice(0, role === 'user' ? MAX_USER_CHARS : MAX_MODEL_CHARS) })) }),
         });
-
-        const modelResponse = response.text;
-        setHistory(prev => [...prev, { role: 'model', text: modelResponse }]);
+        if (!response.ok) throw new Error('chat request failed');
+        const { text } = await response.json();
+        setHistory(prev => [...prev, { role: 'model', text }]);
     } catch (error) {
         console.error("Text generation error");
-        setHistory(prev => [...prev, { role: 'model', text: "Sorry, I encountered an error. Please try again." }]);
+        setHistory(prev => [...prev, { role: 'model', text: "Jarvis is busy right now. Try again in a minute." }]);
     } finally {
         setIsReplying(false);
     }
@@ -448,19 +437,6 @@ const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
           </div>
         </div>
       )}
-      <style>{`
-        @keyframes fade-in-up {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in-up {
-          animation: fade-in-up 0.3s ease-out forwards;
-        }
-        @keyframes scan {
-          0% { top: -20%; }
-          100% { top: 120%; }
-        }
-      `}</style>
     </>
   );
 };

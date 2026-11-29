@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
-import { INITIAL_DATA, createChatbotSystemInstruction } from '@/constants';
+import { INITIAL_DATA } from '@/constants';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Chatbot from '@/components/Chatbot';
@@ -15,9 +15,6 @@ const { entry } = Astro.props;
 const { title, description, image, github } = entry.data;
 const { Content } = await render(entry);
 const { personalInfo } = INITIAL_DATA;
-
-const all = await getCollection('projects');
-const summaries = all.map(({ data }) => ({ title: data.title, description: data.description }));
 ---
 
 <Base title={`${title} | Somesh Rao Coka`} description={description} image={image} type="article">
@@ -42,7 +39,7 @@ const summaries = all.map(({ data }) => ({ title: data.title, description: data.
       </article>
     </main>
     <Footer name={personalInfo.name} />
-    <Chatbot client:idle systemInstruction={createChatbotSystemInstruction(INITIAL_DATA, summaries)} />
+    <Chatbot client:idle />
   </div>
 </Base>
 

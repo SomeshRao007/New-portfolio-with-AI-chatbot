@@ -1,7 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { INITIAL_DATA, createChatbotSystemInstruction } from '@/constants';
+import { INITIAL_DATA } from '@/constants';
 import BlueprintGrid from '@/components/BlueprintGrid';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -68,6 +68,6 @@ const person = {
       <ContactSection client:visible formspreeEndpoint={personalInfo.formspreeEndpoint} />
     </main>
     <Footer name={personalInfo.name} />
-    <Chatbot client:idle systemInstruction={createChatbotSystemInstruction(INITIAL_DATA, projects)} />
+    <Chatbot client:idle />
   </div>
 </Base>
