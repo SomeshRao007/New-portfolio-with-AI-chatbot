@@ -11,7 +11,7 @@ const Projects: React.FC<ProjectsProps> = ({ data }) => {
     id: `project-${index}`,
     title: project.title,
     summary: project.description,
-    url: project.githubUrl || '#', 
+    url: project.href,
     image: project.imageUrl || '', 
   }));
 

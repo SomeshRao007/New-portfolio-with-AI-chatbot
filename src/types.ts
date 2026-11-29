@@ -41,7 +41,7 @@ export interface Project {
   description: string;
   imageUrl?: string;
   githubUrl?: string;
-  interactiveComponent?: 'Game2048';
+  href: string;
 }
 
 export interface Testimonial {

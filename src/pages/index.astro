@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import { getCollection } from 'astro:content';
 import { INITIAL_DATA, createChatbotSystemInstruction } from '@/constants';
 import BlueprintGrid from '@/components/BlueprintGrid';
 import Header from '@/components/Header';
@@ -18,7 +19,16 @@ import {
   ContactSection,
 } from '@/components/islands';
 
-const { personalInfo, stats, skills, timeline, projects, certifications, testimonials, learning } = INITIAL_DATA;
+const { personalInfo, stats, skills, timeline, certifications, testimonials, learning } = INITIAL_DATA;
+
+const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = entries.map(({ id, data }) => ({
+  title: data.title,
+  description: data.description,
+  imageUrl: data.image,
+  githubUrl: data.github,
+  href: !data.draft || import.meta.env.DEV ? `/projects/${id}` : (data.github ?? '#'),
+}));
 
 const person = {
   '@context': 'https://schema.org',
@@ -36,9 +46,6 @@ const person = {
   description="DevOps & AI engineer working with Kubernetes, AWS, Terraform and agentic AI. Projects, case studies and an AI assistant that answers questions about my work."
 >
   <Fragment slot="head">
-    <script is:inline>
-      if (sessionStorage.getItem('introSeen') === '1') document.documentElement.classList.add('intro-seen');
-    </script>
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </Fragment>
 
@@ -61,6 +68,6 @@ const person = {
       <ContactSection client:visible formspreeEndpoint={personalInfo.formspreeEndpoint} />
     </main>
     <Footer name={personalInfo.name} />
-    <Chatbot client:idle systemInstruction={createChatbotSystemInstruction(INITIAL_DATA)} />
+    <Chatbot client:idle systemInstruction={createChatbotSystemInstruction(INITIAL_DATA, projects)} />
   </div>
 </Base>

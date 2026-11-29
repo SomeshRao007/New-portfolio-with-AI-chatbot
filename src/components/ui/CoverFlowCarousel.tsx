@@ -53,8 +53,8 @@ export default function CoverFlowCarousel({
                 <motion.a
                   key={item.id}
                   href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={item.url.startsWith('/') ? undefined : '_blank'}
+                  rel={item.url.startsWith('/') ? undefined : 'noopener noreferrer'}
                   aria-label={`${item.title} — ${item.summary}`}
                   onFocus={() => setCurrentIndex(i)}
                   className={`absolute block w-[280px] sm:w-[350px] h-[350px] cursor-pointer rounded-2xl overflow-hidden shadow-2xl group border border-slate-700/50 bg-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500`}

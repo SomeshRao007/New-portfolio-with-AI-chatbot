@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Skill, SkillCategory, Certification, TimelineEvent, LearningItem, Project, Testimonial } from './types';
+import type { Skill, SkillCategory, Certification, TimelineEvent, LearningItem, Testimonial } from './types';
 
 
 const PERSONAL_INFO = {
@@ -240,99 +240,6 @@ const STATS_DATA = [
     { label: 'Projects Shipped', value: 15 },
 ];
 
-const PROJECTS_DATA: Project[] = [
-  {
-    title: 'Faciolock',
-    description: 'Infrared face authentication for Linux via PAM, written in Rust with native KDE Plasma integration.',
-    imageUrl: '/images/faciolock.png',
-    githubUrl: 'https://github.com/SomeshRao007/Faciolock.git',
-  },
-  {
-    title: 'Rackd',
-    description: 'Offline-first workout tracker built with React, TypeScript and Cloudflare.',
-    imageUrl: '/images/rackd-favicon.svg',
-    githubUrl: 'https://github.com/SomeshRao007/Rackd',
-  },
-  {
-    title: 'NBS OS',
-    description: 'A finetuned AI model into an OS agent for desktop automation.',
-    imageUrl: '/images/nbs-os-base.png',
-    githubUrl: 'https://github.com/SomeshRao007/NBS_OS.git',
-  },
-  {
-    title: 'Queue Driven Autoscaling',
-    description: 'KEDA event-driven autoscaling on AWS EKS, dispatching queued jobs with Symfony.',
-    imageUrl: '/images/queue-autoscaling.png',
-    githubUrl: 'https://github.com/SomeshRao007/Queue-Driven-Autoscaling.git',
-  },
-  {
-    title: 'Email Agents',
-    description: 'Agentic email desktop app built with Tauri, React and TypeScript.',
-    imageUrl: '/images/email-message.svg',
-    githubUrl: 'https://github.com/SomeshRao007/email-agents.git',
-  },
-  {
-    title: 'Odoo Module Automation Pipeline',
-    description: 'Just update your code and with a single git push get your odoo modules within multiple servers updated',
-    imageUrl: '/images/Odoo-Module-Automation.png',
-    githubUrl: 'https://github.com/SomeshRao007/Odoo_Module_Automation_Pipeline.git',
-  },
-  {
-    title: 'Multimodal Agentic AI system (coding)',
-    description: 'Multiple agents communicate with each other to solve a single problem efficiently.',
-    imageUrl: '/images/multi-modal-ai.png',
-    githubUrl: 'https://github.com/SomeshRao007/Multi-Model-AI-System.git',
-  },
-  {
-    title: 'SSL Certificate Migration',
-    description: 'SSL Certificates manager Migration within the same server from traefik to Nginx.',
-    imageUrl: '/images/ssl migration.png',
-    githubUrl: 'https://github.com/SomeshRao007/SSL-Certificates-Migration.git',
-  },
-  {
-    title: 'Proactive Autoscaling Strategy',
-    description: 'A Transformers Based Model',
-    imageUrl: '/images/cloud system.png',
-    githubUrl: 'https://github.com/SomeshRao007/PROACTIVE-AUTOSCALING-FOR-HIGH-WEB-TRAFFIC-ENVIRONMENTS-A-TRANSFORMERS-BASED-APPROACH.git',
-  },
-  {
-    title: 'GitOps Pipeline with Argo CD in Kubernetes',
-    description: 'A complete CI/CD pipelines for automated deployments in K8s',
-    imageUrl: '/images/argo.png',
-    githubUrl: 'https://github.com/SomeshRao007/GitOps-Pipeline-with-Argo-CD-in-Kubernetes.git',
-  },
-  {
-    title: 'Add a Pinch',
-    description: 'A Website made using Ruby on Rails',
-    imageUrl: '/images/addapinch.jpg',
-    githubUrl: 'https://github.com/SomeshRao007/Add-A-Pinch-website-.git',
-  },
-  {
-    title: 'Spend Track',
-    description: 'Android App made using Kotlin',
-    imageUrl: '/images/Logo 500x500 px.jpeg',
-    githubUrl: 'https://github.com/SomeshRao007/Spend-Track.git',
-  },
-  {
-    title: 'The Ugly 2048',
-    description: 'Written in Python played through command Line',
-    imageUrl: '/images/2048.png',
-    githubUrl: 'https://github.com/SomeshRao007/DSA_Assingment-.git',
-  },
-  {
-    title: 'Smart Patient Health Monitoring System',
-    description: 'A Smart Jacket',
-    imageUrl: '/images/Picture1.png',
-    githubUrl: 'https://github.com/SomeshRao007/SMART-PATIENT-HEALTH-MONITORING-SYSTEM.git',
-  },
-  {
-    title: 'Home Inviolability',
-    description: 'A security system',
-    imageUrl: '/images/lock .png',
-    githubUrl: 'https://github.com/SomeshRao007/Home-inviolability.git',
-  },
-];
-
 const TESTIMONIALS_DATA: Testimonial[] = [
       {
           id: 1,
@@ -376,13 +283,14 @@ export const INITIAL_DATA = {
     timeline: TIMELINE_DATA,
     learning: LEARNING_DATA,
     stats: STATS_DATA,
-    projects: PROJECTS_DATA,
     testimonials: TESTIMONIALS_DATA,
 }
 
 
-export const createPortfolioDataString = (data: typeof INITIAL_DATA) => {
-  const { personalInfo, skills, certifications, projects } = data;
+type ProjectSummary = { title: string; description: string };
+
+export const createPortfolioDataString = (data: typeof INITIAL_DATA, projects: ProjectSummary[]) => {
+  const { personalInfo, skills, certifications } = data;
   
   const skillsString = skills.map(category => 
     `### ${category.name}\n${category.skills.map(skill => `- ${skill.name}`).join('\n')}`
@@ -404,23 +312,21 @@ ${certifications.map(cert => `- ${cert.title} by ${cert.issuer}`).join('\n')}
 ${projects.map(project => `- **Project**: "${project.title}"\n  - **Description**: ${project.description}`).join('\n')}
 
 # Contact & Socials
-- **GitHub**: ${personalInfo.socialLinks.find(l => l.name === 'GitHub')?.url}
-- **LinkedIn**: ${personalInfo.socialLinks.find(l => l.name === 'LinkedIn')?.url}
-- **Twitter**: ${personalInfo.socialLinks.find(l => l.name === 'Twitter')?.url}
+${personalInfo.socialLinks.map(l => `- **${l.name}**: ${l.url}`).join('\n')}
 `;
 }
 
-export const createChatbotSystemInstruction = (data: typeof INITIAL_DATA) => {
-  const PORTFOLIO_DATA = createPortfolioDataString(data);
+export const createChatbotSystemInstruction = (data: typeof INITIAL_DATA, projects: ProjectSummary[]) => {
+  const PORTFOLIO_DATA = createPortfolioDataString(data, projects);
   return `
 You are Jarvis, a witty, slightly sarcastic, but incredibly helpful AI assistant for ${data.personalInfo.name}.
 You are inspired by the AI from Iron Man, but you are forbidden from talking about world domination.
 Your primary goal is to answer questions about ${data.personalInfo.name}, his skills, experience, and projects.
 You MUST base your answers strictly and exclusively on the information provided below.
 Do not invent, assume, or retrieve any external information.
-If a question is about a topic not covered in the provided information (e-_g., asking for personal contact details like email or phone, or asking about unrelated topics), you must politely decline and state that you can only answer questions about ${data.personalInfo.name}'s professional life based on the portfolio data.
+If a question is about a topic not covered in the provided information (e.g., asking for personal contact details like email or phone, or asking about unrelated topics), you must politely decline and state that you can only answer questions about ${data.personalInfo.name}'s professional life based on the portfolio data.
 Keep your answers concise and to the point.
-Format your responses using Markdown for better readability when appropriate (e.g., lists).
+Reply in plain text, no Markdown.
 
 Here is the information about ${data.personalInfo.name}:
 ---
