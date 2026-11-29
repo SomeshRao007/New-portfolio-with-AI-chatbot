@@ -160,17 +160,16 @@ const Chatbot: React.FC = () => {
     currentOutputTranscriptionRef.current = '';
 
     try {
-      const tokenRes = await fetch('/api/live-token', { method: 'POST' });
-      if (!tokenRes.ok) throw new Error('token request failed');
-      const { token } = await tokenRes.json();
-      const ai = new GoogleGenAI({ apiKey: token, httpOptions: { apiVersion: 'v1alpha' } });
-
       outputAudioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 24000 });
 
-      sessionPromiseRef.current = ai.live.connect({
+      // Assigned before the token fetch so stopConversation() can close a session that is still connecting.
+      sessionPromiseRef.current = fetch('/api/live-token', { method: 'POST' })
+        .then((res) => (res.ok ? res.json() : Promise.reject(new Error('token request failed'))))
+        .then(({ token }) => new GoogleGenAI({ apiKey: token, httpOptions: { apiVersion: 'v1alpha' } }).live.connect({
         model: LIVE_MODEL,
         callbacks: {
           onopen: async () => {
+            if (!sessionPromiseRef.current) return;
             setStatus('Listening...');
             inputAudioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 16000 });
             let stream: MediaStream;
@@ -275,7 +274,7 @@ const Chatbot: React.FC = () => {
             inputAudioTranscription: {},
             outputAudioTranscription: {},
         },
-      });
+      }));
       await sessionPromiseRef.current;
     } catch (error) {
       console.error("Failed to start conversation");
