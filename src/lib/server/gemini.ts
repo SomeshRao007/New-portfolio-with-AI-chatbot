@@ -14,7 +14,8 @@ export function getSystemInstruction() {
       INITIAL_DATA,
       all
         .sort((a, b) => a.data.order - b.data.order)
-        .map(({ data }) => ({ title: data.title, description: data.description })),
+        // Drafts carry TODO notes and unreviewed text, so only published stories reach the model.
+        .map(({ data, body }) => ({ title: data.title, description: data.description, story: data.draft ? undefined : body })),
     ),
   ).catch((e) => {
     instruction = undefined;

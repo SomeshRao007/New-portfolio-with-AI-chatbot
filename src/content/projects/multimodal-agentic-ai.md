@@ -4,7 +4,7 @@ description: "Multiple agents communicate with each other to solve a single prob
 image: "/images/multi-modal-ai.png"
 github: "https://github.com/SomeshRao007/Multi-Model-AI-System.git"
 order: 7
-draft: true
+draft: false
 ---
 
 Today's Tesla stock price and 9^56 are two different jobs. Why should both take the same path?
@@ -25,8 +25,6 @@ The key decision was a routing step. An Analyst agent reads each problem first a
 
 ## Where it landed
 
-It runs from source. You clone the repo, run `pip install -r requirements.txt`, and pick a mode: fully local through Ollama, hybrid with OpenRouter, or OpenRouter only. It needs at least 10GB of VRAM, a 4-core CPU and 16GB of RAM. `system_test.py` checks the Ollama service, installed models, Python packages, the CrewAI integration and model inference. The roadmap includes edge computing for embedded systems, streaming responses and a plugin architecture for new agent specializations.
-
-<!-- TODO(somesh): which mode you ran it in and how the answers held up -->
+It runs from source. You clone the repo, run `pip install -r requirements.txt`, and pick a mode: fully local through Ollama, hybrid with OpenRouter, or OpenRouter only. It needs at least 10GB of VRAM, a 4-core CPU and 16GB of RAM. `system_test.py` checks the Ollama service, installed models, Python packages, the CrewAI integration and model inference. The roadmap includes edge computing for embedded systems, streaming responses and a plugin architecture for new agent specializations. I ran it with DeepSeek, Qwen and Gemma models, and the answers were spot on.
 
 How does the Analyst tell a stock-price question from a math problem? The routing step is where I would start reading. [See the code on GitHub](https://github.com/SomeshRao007/Multi-Model-AI-System.git) or ask Jarvis how it works.

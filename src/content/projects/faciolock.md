@@ -4,7 +4,7 @@ description: "Infrared face authentication for Linux via PAM, written in Rust wi
 image: "/images/faciolock.png"
 github: "https://github.com/SomeshRao007/Faciolock.git"
 order: 1
-draft: true
+draft: false
 ---
 
 Typing a password for every `sudo` command gets old fast on a laptop whose IR camera was built for face login.
@@ -24,8 +24,6 @@ The key decision was to check liveness before any face is embedded or matched, a
 
 ## Where it landed
 
-Faciolock builds into Debian packages for Debian- and Ubuntu-based systems and works at login, the SDDM greeter, the KDE lock screen, `sudo`, `su` and polkit. Every failure, from a stopped daemon to a refused match, falls through to the password prompt.
-
-<!-- TODO(somesh): which laptop/IR camera you run it on, and whether you use it daily -->
+Faciolock builds into Debian packages for Debian- and Ubuntu-based systems and works at login, the SDDM greeter, the KDE lock screen, `sudo`, `su` and polkit. Every failure, from a stopped daemon to a refused match, falls through to the password prompt. I run it on my ASUS laptop.
 
 Would you trust a camera with `sudo`, or only with the lock screen? [See the code on GitHub](https://github.com/SomeshRao007/Faciolock.git) or ask Jarvis how it works.

@@ -4,7 +4,7 @@ description: "SSL Certificates manager Migration within the same server from tra
 image: "/images/ssl migration.png"
 github: "https://github.com/SomeshRao007/SSL-Certificates-Migration.git"
 order: 8
-draft: true
+draft: false
 ---
 
 Moving a server from Traefik to Nginx sounds like a config change until you ask what happens to the certificates Traefik has been managing for you.
@@ -23,9 +23,7 @@ The key decision was to convert the account and certificates Traefik already hol
 
 ## Where it landed
 
-It ships as a standalone Ansible role, with no dependencies on other roles, for Ansible 2.1 or higher. You run it against a host with `include_role`, then verify with `certbot certificates` and `certbot show_account`. The ACME file, Certbot directory and temp directory paths are variables in `defaults/main.yml`.
-
-<!-- TODO(somesh): which server you migrated and whether Certbot renewals worked afterwards -->
+It ships as a standalone Ansible role, with no dependencies on other roles, for Ansible 2.1 or higher. You run it against a host with `include_role`, then verify with `certbot certificates` and `certbot show_account`. The ACME file, Certbot directory and temp directory paths are variables in `defaults/main.yml`. I have used it on more than 4,000 servers, and Certbot renewals work as before.
 
 How does a Traefik account key become a Certbot account?
 

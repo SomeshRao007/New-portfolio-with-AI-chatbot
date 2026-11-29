@@ -4,7 +4,7 @@ description: "Android App made using Kotlin"
 image: "/images/Logo 500x500 px.jpeg"
 github: "https://github.com/SomeshRao007/Spend-Track.git"
 order: 12
-draft: true
+draft: false
 ---
 
 Where did the money go this month? Spend Track is my Android app for answering that question.
@@ -25,8 +25,6 @@ Each transaction records a type, title, amount, date, note and one of 10 expense
 
 ## Where it landed
 
-Version 1.0 ships as `Spendtrack.apk` in the repository root. There is no offline database, so the save button locks after one tap to stop duplicate entries when the network drops.
-
-<!-- TODO(somesh): whether you use Spend Track day to day -->
+Version 1.0 ships as `Spendtrack.apk` in the repository root. There is no offline database, so the save button locks after one tap to stop duplicate entries when the network drops. I use it every day.
 
 Would you track every expense in one place, or only the big ones? [See the code on GitHub](https://github.com/SomeshRao007/Spend-Track.git) or ask Jarvis how it works.

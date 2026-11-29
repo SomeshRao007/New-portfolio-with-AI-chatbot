@@ -4,7 +4,7 @@ description: "Written in Python played through command Line"
 image: "/images/2048.png"
 github: "https://github.com/SomeshRao007/DSA_Assingment-.git"
 order: 13
-draft: true
+draft: false
 ---
 
 Four keys and a grid of numbers. That is all 2048 asks for, which makes it a fair test for a terminal program.
@@ -24,8 +24,6 @@ Rather than write the merge logic four times, I kept one routine that merges a r
 
 ## Where it landed
 
-It ships as a single Python script in the repo, run from a terminal. The game asks for a player name, reads W, A, S and D as moves on a 4x4 board, and declares a win when a 2048 tile appears. The repo also includes the project slide deck.
-
-<!-- TODO(somesh): the grade or feedback you got on the assignment -->
+It ships as a single Python script in the repo, run from a terminal. The game asks for a player name, reads W, A, S and D as moves on a 4x4 board, and declares a win when a 2048 tile appears. The repo also includes the project slide deck. The feedback called it an impressive game and said the BFS and DFS concepts were covered well.
 
 Want to see how one merge routine handles all four directions? [See the code on GitHub](https://github.com/SomeshRao007/DSA_Assingment-.git) or ask Jarvis how it works.

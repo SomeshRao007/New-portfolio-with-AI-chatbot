@@ -287,7 +287,7 @@ export const INITIAL_DATA = {
 }
 
 
-type ProjectSummary = { title: string; description: string };
+type ProjectSummary = { title: string; description: string; story?: string };
 
 export const createPortfolioDataString = (data: typeof INITIAL_DATA, projects: ProjectSummary[]) => {
   const { personalInfo, skills, certifications } = data;
@@ -310,6 +310,9 @@ ${certifications.map(cert => `- ${cert.title} by ${cert.issuer}`).join('\n')}
 
 # Personal Projects
 ${projects.map(project => `- **Project**: "${project.title}"\n  - **Description**: ${project.description}`).join('\n')}
+
+# Project Case Studies
+${projects.flatMap(({ title, story }) => (story ? [`## ${title}\n${story.replaceAll(/^## /gm, '### ')}`] : [])).join('\n\n')}
 
 # Contact & Socials
 ${personalInfo.socialLinks.map(l => `- **${l.name}**: ${l.url}`).join('\n')}

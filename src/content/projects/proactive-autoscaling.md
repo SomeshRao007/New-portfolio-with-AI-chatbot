@@ -4,7 +4,7 @@ description: "A Transformers Based Model"
 image: "/images/cloud system.png"
 github: "https://github.com/SomeshRao007/PROACTIVE-AUTOSCALING-FOR-HIGH-WEB-TRAFFIC-ENVIRONMENTS-A-TRANSFORMERS-BASED-APPROACH.git"
 order: 9
-draft: true
+draft: false
 ---
 
 Kubernetes can add capacity once a web app's traffic changes. I kept wondering whether it could add capacity before the traffic arrived.
@@ -24,8 +24,6 @@ The key decision was to drive proactive auto-scaling with a transformer-based mo
 
 ## Where it landed
 
-This is a research paper, not a product. Alongside the notebooks, the repository keeps the prediction plots for every model and architecture diagrams of Kubernetes' Horizontal Pod Autoscaler and of the predictive autoscaler, with its prediction module and autoscaler decision step.
-
-<!-- TODO(somesh): where this paper was published or submitted -->
+This is a research paper, not a product. Alongside the notebooks, the repository keeps the prediction plots for every model and architecture diagrams of Kubernetes' Horizontal Pod Autoscaler and of the predictive autoscaler, with its prediction module and autoscaler decision step. The paper is published in my college library.
 
 I still wonder how these models would compare on traffic that looks nothing like those logs. [See the code on GitHub](https://github.com/SomeshRao007/PROACTIVE-AUTOSCALING-FOR-HIGH-WEB-TRAFFIC-ENVIRONMENTS-A-TRANSFORMERS-BASED-APPROACH.git) or ask Jarvis how it works.

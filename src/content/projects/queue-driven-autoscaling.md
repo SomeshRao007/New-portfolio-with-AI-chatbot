@@ -4,7 +4,7 @@ description: "KEDA event-driven autoscaling on AWS EKS, dispatching queued jobs 
 image: "/images/queue-autoscaling.png"
 github: "https://github.com/SomeshRao007/Queue-Driven-Autoscaling.git"
 order: 4
-draft: true
+draft: false
 ---
 
 When a queue fills up, what should add workers, and what must stop them from being killed mid-job?
@@ -24,8 +24,6 @@ The key decision is where the queue lives. Symfony Messenger uses the Doctrine t
 
 ## Where it landed
 
-Locally, `compose.yaml` starts the web app, a worker and PostgreSQL. On EKS, the manifests in `EKS/` are applied in numbered order, and the OpenTofu code in `EKS/Terraform/` provisions the cluster. The scaling page charts queue depth against active pods, with data recorded by a Kubernetes CronJob every minute. Baseline AWS cost is estimated at about $265 per month.
-
-<!-- TODO(somesh): what the scaling runs showed when you tested it -->
+Locally, `compose.yaml` starts the web app, a worker and PostgreSQL. On EKS, the manifests in `EKS/` are applied in numbered order, and the OpenTofu code in `EKS/Terraform/` provisions the cluster. The scaling page charts queue depth against active pods, with data recorded by a Kubernetes CronJob every minute. Baseline AWS cost is estimated at about $265 per month. My test runs showed that the right scaling type depends on the job: the ScaledObject and the ScaledJob each worked well for the jobs they are meant for.
 
 Is a queue better served by long-lived workers or one Job per message? [See the code on GitHub](https://github.com/SomeshRao007/Queue-Driven-Autoscaling.git) or ask Jarvis how it works.

@@ -4,7 +4,7 @@ description: "A Website made using Ruby on Rails"
 image: "/images/addapinch.jpg"
 github: "https://github.com/SomeshRao007/Add-A-Pinch-website-.git"
 order: 11
-draft: true
+draft: false
 ---
 
 Where do you go when you want a recipe you can trust? Add A Pinch is my attempt at one shared place for recipes, reviews and the people who post them.
@@ -25,8 +25,6 @@ The key decision was the data model. Ingredients live in their own table and con
 
 ## Where it landed
 
-The hosted copy is at [35.89.123.10:3000](http://35.89.123.10:3000/), where you can create an account and try it. A Procfile starts the Rails server on the port the host assigns, recipe images go to Amazon S3 through Active Storage in production, and RSpec specs check the user model's validations.
-
-<!-- TODO(somesh): who used the hosted copy -->
+The hosted copy is at [35.89.123.10:3000](http://35.89.123.10:3000/), where you can create an account and try it. A Procfile starts the Rails server on the port the host assigns, recipe images go to Amazon S3 through Active Storage in production, and RSpec specs check the user model's validations. The AIT community used the hosted copy at the time; I am not sure whether they still do.
 
 What would you add to a shared recipe book first? [See the code on GitHub](https://github.com/SomeshRao007/Add-A-Pinch-website-.git) or ask Jarvis how it works.

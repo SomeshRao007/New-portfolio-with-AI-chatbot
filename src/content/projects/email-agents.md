@@ -4,7 +4,7 @@ description: "Agentic email desktop app built with Tauri, React and TypeScript."
 image: "/images/email-message.svg"
 github: "https://github.com/SomeshRao007/email-agents.git"
 order: 5
-draft: true
+draft: false
 ---
 
 What if every email draft you accepted, edited or rejected shaped the next one?
@@ -24,8 +24,6 @@ The key decision was to feed the user's verdicts back into the prompt. Accepted 
 
 ## Where it landed
 
-It is at version 0.1.0 and runs from source through the Tauri CLI. The repo has no release build, license or tests.
-
-<!-- TODO(somesh): why you built it and whether you use it for your own email -->
+It is at version 0.1.0 and runs from source through the Tauri CLI. The repo has no release build, license or tests. I built it as a first step in our support automation.
 
 Can a model learn your tone from the drafts you reject? [See the code on GitHub](https://github.com/SomeshRao007/email-agents.git) or ask Jarvis how it works.

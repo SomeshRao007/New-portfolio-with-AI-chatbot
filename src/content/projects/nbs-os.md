@@ -4,7 +4,7 @@ description: "A finetuned AI model into an OS agent for desktop automation."
 image: "/images/nbs-os-base.png"
 github: "https://github.com/SomeshRao007/NBS_OS.git"
 order: 3
-draft: true
+draft: false
 ---
 
 What if "find files over 100MB modified in the last week" got a correct command back, and nothing left the machine?
@@ -25,8 +25,6 @@ The interesting problem was never calling an LLM. It was making a 4B model on co
 
 ## Where it landed
 
-Every stage works end to end, from training data to a bootable ISO. There is no published ISO release yet, so you build it locally with `docker-build.sh` inside a Debian 13 container. The model ships separately on Hugging Face as `SomeshRao007/qwen_os_ai` under Apache-2.0. Known gaps are the `debugging` and `systemd` domains at 87.5% and 80%, and per-token replies in the chat UI, which are scaffolded but not wired up.
-
-<!-- TODO(somesh): whether you use it daily -->
+Every stage works end to end, from training data to a bootable ISO. There is no published ISO release yet, so you build it locally with `docker-build.sh` inside a Debian 13 container. The model ships separately on Hugging Face as `SomeshRao007/qwen_os_ai` under Apache-2.0. Known gaps are the `debugging` and `systemd` domains at 87.5% and 80%, and per-token replies in the chat UI, which are scaffolded but not wired up. I use it daily.
 
 Curious how a 4B model reaches 98.8%? The harness is the part I would open first. [See the code on GitHub](https://github.com/SomeshRao007/NBS_OS.git) or ask Jarvis how it works.

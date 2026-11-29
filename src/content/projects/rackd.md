@@ -4,7 +4,7 @@ description: "Offline-first workout tracker built with React, TypeScript and Clo
 image: "/images/rackd-favicon.svg"
 github: "https://github.com/SomeshRao007/Rackd"
 order: 2
-draft: true
+draft: false
 ---
 
 Halfway through a set is the worst moment for a loading spinner. Rackd is the workout tracker I wanted: fast enough to use mid-set, usable with no signal, and able to tell me what to train next.
@@ -26,8 +26,6 @@ One detail I care about: opening the app never creates a session or moves my pla
 
 ## Where it landed
 
-Rackd is live at [rackd.someshrao.fyi](https://rackd.someshrao.fyi/). It covers rotating plans, session generation, progression suggestions, readiness check-ins, plan sharing and a library of 1,937 exercises. The optional AI layer and progress photos are still on the roadmap.
-
-<!-- TODO(somesh): how you use Rackd yourself, and since when -->
+Rackd is live at [rackd.someshrao.fyi](https://rackd.someshrao.fyi/). It covers rotating plans, session generation, progression suggestions, readiness check-ins, plan sharing and a library of 1,937 exercises. The optional AI layer and progress photos are still on the roadmap. I have been using Rackd myself for the past two to three months.
 
 How much should an app decide for you, and how much should stay in your hands? [See the code on GitHub](https://github.com/SomeshRao007/Rackd) or ask Jarvis how it works.
