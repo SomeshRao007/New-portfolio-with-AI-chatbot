@@ -76,7 +76,60 @@ Session 2 stopped at the user's context limit. Committed: a75424d and 2df2206 (g
   Plus nits.
 - The user created `.env`, but with the name `GEMINI_KEY`. The code and Vercel use `GEMINI_API_KEY`, so ask the user to rename it. Never read the file.
 - [x] Gate 2 → commits
-- [ ] Phase 3 final Opus review → push branch → PR
+- [x] Phase 3 final Opus review: 2 must-fix.
+  1. A notes line pointed at credentials in another public repo. Removed, and the unpushed commit was amended.
+  2. Stopping voice during the token fetch left the mic running. Fixed in c810952.
+  
+  After the fixes, the gates were re-run: tests 9/9, build OK, greps empty, bio count 2, 6 OG tags, 4 headers in routes[0], CSP on `/`. Then the branch was pushed and the PR opened.
+
+## Review (session 3, 2026-11-29)
+**Shipped on `feat/astro-migration`:** d967aa4 (Astro islands), a75424d (content collection + story pages), 2df2206 (CSP/headers/honeypot), 402ea54 (server-side Gemini), df10b85 (15 story drafts), c810952 (voice-stop fix). `main` was not touched.
+
+**Gates:** 0 (d967aa4), 1 (session 2) and 2 (session 3) all passed. Command output is in the Progress entries above.
+
+**Deviations from the plan, all deliberate:**
+- Security headers come from an `astro:build:done` hook in `astro.config.mjs`. The Vercel adapter ignores `vercel.json` headers. Confirm with `curl -I` on the preview.
+- CSP is off under `astro dev`, which Astro doesn't support.
+- The server Gemini client is pinned to `v1beta`, because SDK 3.x defaults to v1, which rejects `systemInstruction`.
+- The schema uses `z.url()` (Zod 4).
+- Story styles use `<style is:global>` with a `.story` wrapper.
+
+**Not verified here:**
+- Voice, because the pane has no mic. The user tests it, including "click the mic, then stop at once": expect no mic indicator and no audio.
+- On the preview deploy: response headers, zero CSP violations, and `isSameOrigin` behind Vercel.
+
+**TODOs in the drafts (14; gitops-argocd has none):**
+- faciolock: which laptop/IR camera, and daily use?
+- rackd: how you use it, and since when.
+- nbs-os: daily use?
+- queue-driven-autoscaling: what the scaling runs showed.
+- email-agents: why you built it, and whether you use it.
+- odoo-module-automation: whether it runs on your Odoo servers today.
+- multimodal-agentic-ai: which mode you ran, and how the answers held up.
+- ssl-certificate-migration: which server, and whether Certbot renewals worked.
+- proactive-autoscaling: where the paper was published or submitted.
+- add-a-pinch: who used the hosted copy.
+- spend-track: daily use?
+- the-ugly-2048: the grade or feedback.
+- smart-patient-health-monitoring: how far the build got.
+- home-inviolability: whether you run it at home, and what it caught.
+
+The TODOs are HTML comments that ship in the page source, so remove each one before setting `draft: false`.
+
+**Final-review nits left as follow-ups:**
+- Lazy-load `@google/genai` (~437 KB chunk).
+- The Contact `<form>` has no method/action fallback for submits without JS.
+- The footer year is fixed at build time.
+- The GitHub/Jarvis CTA is duplicated on story pages.
+- Jarvis gets only the one-line project descriptions.
+- 29 image preloads.
+- Storage access is unguarded.
+- `githubUrl` is unused in the island props.
+- The story hero `<img>` has no width/height.
+- `onerror` status is overwritten.
+- README: add a test command.
+
+Full list: the final-review notes in the session notes folder.
 
 Session rule (user, 2026-11-29): when the orchestrator's context reaches ~260k tokens, save progress here and hand off to a new session that continues from this checklist.
 
