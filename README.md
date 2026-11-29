@@ -8,13 +8,14 @@ Portfolio site with an AI chatbot. Astro (static pages, React islands), Tailwind
 npm i
 cp .env.example .env   # set GEMINI_API_KEY
 npm run dev
+npm test               # request-validation tests for /api/chat
 ```
 
 The Gemini key is server-only (`astro:env/server`). Never prefix it with `PUBLIC_`.
 
 ## Add a case study
 
-Add a `.md` file in `src/content/projects/` and set `draft: false` to publish it.
+Add a `.md` file in `src/content/projects/` and set `draft: false` to publish it. Delete any `<!-- TODO -->` comments first: they don't render, but they ship in the page source.
 
 ## Security notes
 
