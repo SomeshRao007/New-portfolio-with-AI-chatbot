@@ -1,0 +1,51 @@
+---
+import { readFile } from 'node:fs/promises';
+import { getCollection, render } from 'astro:content';
+import { imageMetadata } from 'astro/assets/utils';
+import Base from '@/layouts/Base.astro';
+import { INITIAL_DATA } from '@/constants';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer.astro';
+import Chatbot from '@/components/Chatbot';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft);
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { title, description, image } = entry.data;
+const { Content } = await render(entry);
+// Pages are prerendered from the project root, so public/ is readable here. Width/height stop the layout shift.
+const size = image && (await imageMetadata(await readFile(`public${image}`), image));
+const { personalInfo } = INITIAL_DATA;
+---
+
+<Base title={`${title} | Somesh Rao Coka`} description={description} image={image} type="article">
+  <div class="min-h-screen flex flex-col font-sans">
+    <Header client:load name={personalInfo.name} />
+    <main class="grow container mx-auto px-4 md:px-8 py-8">
+      <article class="max-w-3xl mx-auto pt-10 md:pt-20">
+        <a href="/#projects" class="text-sm font-mono text-blue-600 dark:text-blue-400 hover:underline">← All projects</a>
+        <h1 class="mt-6 mb-6 text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50">{title}</h1>
+        {size && <img src={image} alt={title} width={size.width} height={size.height} class="w-full max-h-96 rounded-2xl border border-slate-700/50 mb-8 object-cover" />}
+        <div class="story">
+          <Content />
+        </div>
+      </article>
+    </main>
+    <Footer name={personalInfo.name} />
+    <Chatbot client:idle />
+  </div>
+</Base>
+
+<style is:global>
+  .story h2 { font-size: 1.5rem; font-weight: 700; margin: 2rem 0 0.75rem; color: rgb(15 23 42); }
+  .story p { line-height: 1.75; margin: 1rem 0; }
+  .story ul { list-style: disc; padding-left: 1.5rem; margin: 1rem 0; }
+  .story code { font-family: ui-monospace, monospace; font-size: 0.9em; padding: 0.1em 0.35em; border-radius: 0.25rem; background: rgb(226 232 240); }
+  .story a { color: rgb(37 99 235); text-decoration: underline; }
+  .dark .story h2 { color: rgb(248 250 252); }
+  .dark .story code { background: rgb(30 41 59); }
+  .dark .story a { color: rgb(96 165 250); }
+</style>
