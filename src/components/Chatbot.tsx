@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { GoogleGenAI, type LiveServerMessage, Modality, type Blob } from '@google/genai';
+import type { LiveServerMessage, Blob } from '@google/genai';
 import type { ChatMessage } from '../types';
 import { MicrophoneIcon, XMarkIcon, ChatBubbleOvalLeftEllipsisIcon, PaperAirplaneIcon } from '@heroicons/react/24/solid';
 import { OrbVisualizer } from './OrbVisualizer';
@@ -163,9 +163,12 @@ const Chatbot: React.FC = () => {
       outputAudioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 24000 });
 
       // Assigned before the token fetch so stopConversation() can close a session that is still connecting.
-      sessionPromiseRef.current = fetch('/api/live-token', { method: 'POST' })
-        .then((res) => (res.ok ? res.json() : Promise.reject(new Error('token request failed'))))
-        .then(({ token }) => new GoogleGenAI({ apiKey: token, httpOptions: { apiVersion: 'v1alpha' } }).live.connect({
+      // The SDK (~437 KB) is imported here so only voice users download it.
+      sessionPromiseRef.current = Promise.all([
+        import('@google/genai'),
+        fetch('/api/live-token', { method: 'POST' })
+          .then((res) => (res.ok ? res.json() : Promise.reject(new Error('token request failed')))),
+      ]).then(([{ GoogleGenAI, Modality }, { token }]) => new GoogleGenAI({ apiKey: token, httpOptions: { apiVersion: 'v1alpha' } }).live.connect({
         model: LIVE_MODEL,
         callbacks: {
           onopen: async () => {
@@ -261,8 +264,8 @@ const Chatbot: React.FC = () => {
           },
           onerror: (_e: ErrorEvent) => {
             console.error('Gemini Live API connection error');
-            setStatus('Connection error. Please try again.');
             stopConversation();
+            setHistory(prev => [...prev, { role: 'model', text: "⚠️ Voice connection dropped. Try again." }]);
           },
           onclose: () => {
             stopConversation();
