@@ -17,3 +17,10 @@ Rules:
   1. stop running subagents;
   2. write the exact state to `.claude/notes/todo.md` (done, in flight, open issues, next command);
   3. `hand_off_to_session`.
+
+## Context hand-off, second miss (2026-11-29, session 2)
+Correction: the user said "u r not following context limit". The causes were many parallel agent reports and long hand-written agent prompts, with no running estimate of context use.
+Rules:
+- Each agent report costs about 1–2k tokens, and each prompt you write costs about 1.5k. After about 25 agent round-trips, assume you are near the limit.
+- Save state to todo.md after every review pair, not only at gates, so a hand-off at any moment needs nothing new.
+- When the user restates the limit, hand off at the next safe point. Do not dispatch more work first.

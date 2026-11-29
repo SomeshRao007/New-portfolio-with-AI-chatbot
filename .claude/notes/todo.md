@@ -28,10 +28,54 @@ Session 1 stopped at the user's context threshold. The working tree has the 1-B 
     - If the headers are not applied, emit X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy some other way. Options: Astro middleware cannot help static pages; a post-build step could patch `config.json` routes; or check `@astrojs/vercel` options for custom headers.
     - Gate 3 (preview) must confirm them either way.
   - (c) **The built `index.html` has only 1 `href="https://github.com`.** Check that all 15 carousel cards link to GitHub in the build. CoverFlow may render only the active card's link, so compare with live.
-- [ ] Phase 2-A coded → Opus review
-- [ ] Phase 2-C calibration (first 2 drafts) → Opus review
-- [ ] Phase 2-C remaining 13 drafts → Opus review each
-- [ ] Gate 2 → commits
+- [x] Phase 2-A coded (Sonnet, session 2) → Opus review PASS. Orchestrator pre-check: build OK, `node --test` 7/7, both key greps empty, the prompt is only in `functions/_render.func` server chunks, `/api/{chat,live-token}` → `_render`. Without `.env`, dev API routes return 500 `EnvInvalidVariables` (expected).
+- [x] Phase 2-C calibration: faciolock FAIL (invented claims) → revised; rackd PASS (nits) → revised; re-review running. Style-guide "Calibration changes" block added to the 2-C section.
+- [x] Phase 2-C remaining 13 drafts. Per pair: 2 Haiku agents → one Opus reviewer checks each draft → revisions via SendMessage to the same Haiku. The Haiku prompt points at todo.md lines 734-790.
+  - PASS: faciolock, rackd, nbs-os, queue-driven-autoscaling (revisions used Opus's exact wording; the orchestrator verified them).
+  - PASS after revision (Opus wording applied verbatim, orchestrator-verified): email-agents, odoo-module-automation, multimodal-agentic-ai.
+  - ssl-certificate-migration: PASS after its nits revision. Verified "include_role", "Traefik account key" and the new TODO; the frontmatter is untouched. One `/etc/letsencrypt` mention remains, which should be in `## The problem`. Confirm it is not a leftover bullet.
+
+### Session 3 progress (2026-11-29)
+- All 15 drafts are written. Opus reviews write their findings to `/home/coka/.config/Claude/side-session-notes/local_ed3a35b0-b4e3-4d4d-8cf7-090260fb49af/review-*.md`. Pairs under review: proactive+gitops, add-a-pinch+spend-track, 2048+smart-patient, home-inviolability.
+- Gate 2 step 3: the user renamed the `.env` key to `GEMINI_API_KEY`.
+  - Gate fix: `gemini.ts` pins `httpOptions.apiVersion: 'v1beta'`. SDK 3.x defaults to v1, which returned 400 "Developer instruction is not enabled for api version v1".
+  - curl: chat 200 with text, evil origin 403, 21 messages 400, live-token 200 `{token}`.
+- Gate 2 step 4: browser text chat on `/projects/faciolock` → `POST /api/chat` 200, answer rendered, no console errors. Voice is the user's to test.
+- Gate 2 step 5: `/projects/{rackd,nbs-os,email-agents}` return 200 with the 3 sections. TODO comments ship as HTML comments, so remove them before setting `draft: false`.
+- The 4322 dev server was restarted under session 3 (`preview_start portfolio-s2`).
+- Draft status:
+  - PASS (12): the 8 from session 2, plus add-a-pinch, spend-track and home-inviolability, each revised from the Opus findings files.
+  - Revising (fresh Haiku): proactive-autoscaling, gitops-argocd.
+  - FAIL, revision queued: the-ugly-2048 and smart-patient-health-monitoring (findings in `review-2048-smartpatient.md`).
+  - Verify every revision with the scratchpad `check.sh` (words, todo, readme, fm, link, jarvis). Re-create it if the scratchpad is gone.
+- **2-C done:** all 15 drafts passed Opus review. Revisions were verified with `check.sh` (150–300 words, ≤1 TODO, no "README", frontmatter unchanged, exact github link, Jarvis close). The 14 TODOs are listed in the Review section.
+- **Gate 2 passed (session 3):** `node --test` 9/9; `npm run build` Complete; `grep -rl AIza .vercel/output/` and `grep -rl GEMINI_API_KEY .vercel/output/static/` both empty (exit 1); local API curls OK; browser text chat OK; 3 drafts render.
+
+### HAND-OFF STATE (session 2 → session 3, 2026-11-29)
+Session 2 stopped at the user's context limit. Committed: a75424d and 2df2206 (gate 1). Everything below is UNCOMMITTED in the working tree.
+- **2-A (server-side Gemini): coded and Opus-PASSED.** Last change: `.filter(m => m.text)` on chat history. The orchestrator pre-checked `node --test` (9/9), the build, and that both key greps are empty.
+- **Drafts PASSED (8):** faciolock, rackd, nbs-os, queue-driven-autoscaling, email-agents, odoo-module-automation, multimodal-agentic-ai, ssl-certificate-migration.
+- **Drafted, review NOT done (stopped at hand-off, so re-run):** proactive-autoscaling + gitops-argocd, then add-a-pinch + spend-track. Use one Opus reviewer per pair, with the same checklist as before (todo.md lines 734-797).
+  - gitops left no TODO; check its claim that the README states an outcome.
+  - spend-track's README is a single line ("expense tracker in kotlin"). Have Opus derive the problem and decision from the repo code.
+  - add-a-pinch: make sure no README login credentials appear in the story.
+- **Not started:** the-ugly-2048, smart-patient-health-monitoring, home-inviolability. Use the same Haiku prompt as the others: point it at todo.md lines 734-797, 150–280 words, "never refer to the README", link to the exact frontmatter URL including `.git`, at most 1 specific TODO.
+- **Revisions:** for each FAIL, send Opus's exact replacement lines to a Haiku agent (the drafting agents belong to session 2, so use a fresh one). Then verify the replaced lines with grep yourself.
+- **`.env` blocker for gate 2 step 3:** the user created `.env`, but with the variable named `GEMINI_KEY`. The code and Vercel expect `GEMINI_API_KEY`. Ask the user to rename it, and never read the file.
+- **Dev server:** a stale `astro dev` (pid 28312) holds 4321. Use `preview_start portfolio-s2` (port 4322, `--ignore-lock`). That entry in `.claude/launch.json` is local only; do not commit it, and remove it at the end.
+- **Then:** Gate 2 as written (commits: `fix(chatbot): …` with 2-A files; `docs(projects): …` with the .md files plus todo.md), then Phase 3 (final Opus review of `git diff main...feat/astro-migration`, push the branch only, open the PR titled `feat(site): migrate to Astro, server-side Gemini, security headers`, never merge), M1–M5 to the user, the TODO list from all 15 drafts, and the Review section.
+- **Context rule:** hand off at ~190k (75% of 260k). Session 2 overshot. Spawn and review fewer agents per turn, and save state after every pair.
+- 2-A fixes applied: `node --test` 9/9, build OK, greps empty. **Opus re-review PASS.** The last one-liner (`.filter(m => m.text)` on history) was sent to the coder.
+- 2-A review (session 2): 5 must-fixes sent to the 2-A coder:
+  1. `sendRealtimeInput({audio})`
+  2. await `live.connect`
+  3. late `getUserMedia` mic leak
+  4. clamp history text per role
+  5. `thinkingBudget: 0` + empty text → 502
+  
+  Plus nits.
+- The user created `.env`, but with the name `GEMINI_KEY`. The code and Vercel use `GEMINI_API_KEY`, so ask the user to rename it. Never read the file.
+- [x] Gate 2 → commits
 - [ ] Phase 3 final Opus review → push branch → PR
 
 Session rule (user, 2026-11-29): when the orchestrator's context reaches ~260k tokens, save progress here and hand off to a new session that continues from this checklist.
@@ -771,6 +815,24 @@ If the repo is private or has no README, write from the frontmatter only and put
   5. **Closing curiosity line**, no heading: an open question or teaser, then "See the code on GitHub" (link to `github`, if present) and "or ask Jarvis how it works."
 - Markdown only: `##`, paragraphs, bullets, `code`, links. No HTML and no images in the body (the page already shows the hero image).
 - Return a list of every TODO left, per file.
+
+**Calibration changes (session 2, after Opus reviewed faciolock: FAIL on invented claims; rackd: PASS with nits). These apply to all remaining drafts:**
+- Repo metadata: `gh repo view SomeshRao007/<repo> --json description,languages,repositoryTopics`. gh rejects `topics`.
+- `## The problem`: build it only from what the README says the project does, avoids or replaces. No "most X" claims and no claims about other tools unless the README makes them. Describe a named third-party project only in the README's words.
+- No implied metrics: no numbers, speeds or durations, even figurative ones ("in a second", "instantly"), unless a source states them. When a source gives a concrete number (counts, limits, versions), use one.
+- The twist: if the README tells no story of a failed first attempt, state the key design decision and the reason the README gives for it. Never invent a failed attempt or a timeline.
+- No repeats: each section adds new facts. `## Where it landed` covers how the project ships (live URL, packaging, license, tests, roadmap) and is not a recap of the problem.
+- Stack bullets follow the decision paragraph directly, with no lead-in line.
+- TODO:
+  - Use at most one.
+  - Put it on its own line at the end of `## Where it landed`.
+  - Name the missing fact, e.g. `<!-- TODO(somesh): whether you use it daily -->`.
+  - Add it only when no source gives a personal outcome.
+  - It does not count toward the word total.
+- The example hook describes faciolock only; don't reuse its sentence pattern ("X felt absurd when…").
+- Banned words also include: robust, powerful, game-changer, blazing, effortless, innovative, state-of-the-art, next-gen.
+- (Added after round 3) Never refer to "the README" in story text. State the fact itself. Don't list the stack more than once.
+- (Added after round 3) If the README is a bare template, facts may come from the repo's own code (`gh api repos/.../contents`), but only from what the code plainly shows.
 
 ### Gate 2 (orchestrator)
 1. Run `node --test src/lib/server/chat-request.test.ts`. It must pass.
