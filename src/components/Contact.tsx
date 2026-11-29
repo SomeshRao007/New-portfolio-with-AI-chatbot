@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { INITIAL_DATA } from '@/constants'; 
 import { motion } from 'framer-motion';
 
@@ -22,6 +22,7 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
     projectType: [] as string[],
   });
 
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -63,6 +64,11 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
       return;
     }
 
+    if (honeypotRef.current?.value) {
+      setStatus('success');
+      return;
+    }
+
     setStatus('submitting');
 
     try {
@@ -71,6 +77,7 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
         email: trimmedEmail,
         message: trimmedMessage,
         projectType: formData.projectType,
+        _gotcha: '',
       };
 
       const response = await fetch(formspreeEndpoint, {
@@ -190,6 +197,7 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
               <span className="text-green-400">"</span>
               <input 
                 name="name"
+                maxLength={100}
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="John Doe"
@@ -211,6 +219,7 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
               <input 
                 type="email"
                 name="email"
+                maxLength={254}
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="john@example.com"
@@ -269,6 +278,7 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
                <span className="text-slate-600 w-6 text-right select-none mr-4 opacity-0">20</span>
                <textarea 
                   name="message"
+                  maxLength={5000}
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="I am looking to build a highly scalable infrastructure..."
@@ -288,7 +298,7 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
             </div>
 
             {/* HONEYPOT */}
-            <input type="text" name="_gotcha" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
+            <input ref={honeypotRef} type="text" name="_gotcha" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
 
             {/* SUBMIT BUTTON / EXECUTION INDICATOR */}
             <div className="flex items-center relative mt-4 pt-4 border-t border-slate-800">
