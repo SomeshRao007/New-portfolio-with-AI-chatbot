@@ -31,9 +31,9 @@ const TimelineModal: React.FC<{ event: TimelineEvent; onClose: () => void }> = (
           <XMarkIcon className="w-6 h-6" />
         </button>
         <div>
-          <p className="text-blue-400 font-bold mb-2 uppercase tracking-widest text-xs">{new Date(event.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}</p>
+          <p className="text-blue-400 font-bold mb-2 uppercase tracking-widest text-xs">{new Date(event.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' })}</p>
           <h3 className="text-2xl font-bold text-slate-100 mb-4">{event.title}</h3>
-          <p className="text-slate-300 leading-relaxed text-sm md:text-base">{event.fullDescription}</p>
+          <p className="text-slate-300 leading-relaxed text-sm md:text-base md:leading-6">{event.fullDescription}</p>
         </div>
       </motion.div>
     </div>
@@ -69,18 +69,18 @@ const TimelineItem: React.FC<{ event: TimelineEvent; index: number; onReadMore: 
       <div className={`${isRightAligned ? 'md:col-start-2' : 'md:col-start-1 md:row-start-1 md:text-right'}`}>
         <motion.div 
           whileHover={{ scale: 1.02 }}
-          className="bg-slate-800/80 backdrop-blur-sm p-6 rounded-xl border border-slate-700 shadow-lg relative overflow-hidden group-hover:border-blue-500/50 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] transition-all duration-300"
+          className="bg-slate-800/80 backdrop-blur-xs p-6 rounded-xl border border-slate-700 shadow-lg relative overflow-hidden group-hover:border-blue-500/50 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] transition-all duration-300"
         >
           {/* Subtle glow inside card */}
           <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl opacity-0 group-hover:opacity-10 blur-xl transition-opacity duration-500"></div>
           
-          <p className="text-blue-400 font-bold mb-1 tracking-wider text-xs uppercase">{new Date(event.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}</p>
+          <p className="text-blue-400 font-bold mb-1 tracking-wider text-xs uppercase">{new Date(event.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' })}</p>
           <h3 className="text-xl font-bold text-slate-100 mb-2 relative z-10">{event.title}</h3>
           <p className="text-slate-400 text-sm relative z-10 mb-4">{event.description}</p>
           
           <button 
             onClick={() => onReadMore(event)} 
-            className="relative z-10 text-xs font-bold text-slate-300 hover:text-white px-4 py-2 rounded border border-slate-600 hover:border-blue-500 hover:bg-blue-500/20 transition-all"
+            className="relative z-10 text-xs font-bold text-slate-300 hover:text-white px-4 py-2 rounded-sm border border-slate-600 hover:border-blue-500 hover:bg-blue-500/20 transition-all"
           >
             OPEN NODE
           </button>

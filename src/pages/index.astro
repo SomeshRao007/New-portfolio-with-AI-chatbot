@@ -1,0 +1,66 @@
+---
+import Base from '@/layouts/Base.astro';
+import { INITIAL_DATA, createChatbotSystemInstruction } from '@/constants';
+import BlueprintGrid from '@/components/BlueprintGrid';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import Chatbot from '@/components/Chatbot';
+import IntroScreen from '@/components/IntroScreen';
+import {
+  HeroSection,
+  StatsSection,
+  SkillsSection,
+  TimelineSection,
+  ProjectsSection,
+  CertificationsSection,
+  TestimonialsSection,
+  LearningSection,
+  ContactSection,
+} from '@/components/islands';
+
+const { personalInfo, stats, skills, timeline, projects, certifications, testimonials, learning } = INITIAL_DATA;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: personalInfo.name,
+  url: Astro.site,
+  jobTitle: personalInfo.title,
+  image: new URL(personalInfo.profileImageUrl, Astro.site),
+  sameAs: personalInfo.socialLinks.map((link) => link.url),
+};
+---
+
+<Base
+  title="Somesh Rao Coka | DevOps & AI Engineer"
+  description="DevOps & AI engineer working with Kubernetes, AWS, Terraform and agentic AI. Projects, case studies and an AI assistant that answers questions about my work."
+>
+  <Fragment slot="head">
+    <script is:inline>
+      if (sessionStorage.getItem('introSeen') === '1') document.documentElement.classList.add('intro-seen');
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  </Fragment>
+
+  <div id="intro" class="fixed inset-0 z-[100] bg-[#05070a] overflow-auto">
+    <IntroScreen client:only="react" />
+  </div>
+
+  <BlueprintGrid client:idle />
+  <div class="min-h-screen flex flex-col font-sans">
+    <Header client:load name={personalInfo.name} />
+    <main class="grow container mx-auto px-4 md:px-8 py-8">
+      <HeroSection client:load data={personalInfo} />
+      <StatsSection client:visible data={stats} />
+      <SkillsSection client:visible data={skills} />
+      <TimelineSection client:visible data={timeline} />
+      <ProjectsSection client:visible data={projects} />
+      <CertificationsSection client:visible data={certifications} />
+      <TestimonialsSection client:visible data={testimonials} />
+      <LearningSection client:visible data={learning} />
+      <ContactSection client:visible formspreeEndpoint={personalInfo.formspreeEndpoint} />
+    </main>
+    <Footer name={personalInfo.name} />
+    <Chatbot client:idle systemInstruction={createChatbotSystemInstruction(INITIAL_DATA)} />
+  </div>
+</Base>

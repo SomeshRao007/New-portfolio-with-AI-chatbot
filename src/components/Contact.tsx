@@ -109,7 +109,7 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
         <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between">
             <div className="max-w-2xl">
               <p className="text-sm text-blue-600 dark:text-blue-500 font-mono font-bold mb-2">$ ssh guest@somesh --request-handshake</p>
-              <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50 drop-shadow-lg leading-tight mb-4">
+              <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50 drop-shadow-lg leading-tight md:leading-none mb-4">
                 Initiate Handshake.
               </h2>
               <p className="text-lg text-slate-700 dark:text-slate-400 font-mono">
@@ -157,7 +157,7 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
             
             {/* Overlay if success */}
             {status === 'success' && (
-              <div className="absolute inset-0 z-20 bg-[#0d1117]/80 backdrop-blur-sm flex flex-col items-center justify-center">
+              <div className="absolute inset-0 z-20 bg-[#0d1117]/80 backdrop-blur-xs flex flex-col items-center justify-center">
                  <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex flex-col items-center">
                     <div className="w-16 h-16 rounded-full bg-green-500/20 border border-green-500 flex items-center justify-center mb-4">
                       <span className="text-green-500 font-bold text-2xl">✓</span>
@@ -182,7 +182,7 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
             </div>
             
             {/* NAME INPUT */}
-            <div className="flex items-center h-8 group focus-within:bg-white/[0.02] rounded px-1 -mx-1">
+            <div className="flex items-center h-8 group focus-within:bg-white/[0.02] rounded-sm px-1 -mx-1">
               <span className="text-slate-600 w-6 text-right select-none mr-4 opacity-50 group-hover:opacity-100 transition-opacity">4</span>
               <span className="text-pink-400 font-bold">export</span>
               <span className="text-blue-300 ml-2">NAME</span>
@@ -193,7 +193,7 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="John Doe"
-                className="bg-transparent border-none outline-none text-green-400 placeholder:text-green-400/30 flex-1 min-w-[200px]"
+                className="bg-transparent border-none outline-hidden text-green-400 placeholder:text-green-400/30 flex-1 min-w-[200px]"
                 disabled={status !== 'idle' && status !== 'error'}
                 required
                 spellCheck={false}
@@ -202,7 +202,7 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
             </div>
 
             {/* EMAIL INPUT */}
-            <div className="flex items-center h-8 group focus-within:bg-white/[0.02] rounded px-1 -mx-1">
+            <div className="flex items-center h-8 group focus-within:bg-white/[0.02] rounded-sm px-1 -mx-1">
               <span className="text-slate-600 w-6 text-right select-none mr-4 opacity-50 group-hover:opacity-100 transition-opacity">5</span>
               <span className="text-pink-400 font-bold">export</span>
               <span className="text-blue-300 ml-2">EMAIL</span>
@@ -214,7 +214,7 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="john@example.com"
-                className="bg-transparent border-none outline-none text-green-400 placeholder:text-green-400/30 flex-1 min-w-[200px]"
+                className="bg-transparent border-none outline-hidden text-green-400 placeholder:text-green-400/30 flex-1 min-w-[200px]"
                 disabled={status !== 'idle' && status !== 'error'}
                 required
                 spellCheck={false}
@@ -259,20 +259,20 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
             </div>
 
             {/* MULTI-LINE MESSAGE INPUT */}
-            <div className="flex items-start group focus-within:bg-white/[0.02] rounded px-1 -mx-1 py-1">
+            <div className="flex items-start group focus-within:bg-white/[0.02] rounded-sm px-1 -mx-1 py-1">
                <span className="text-slate-600 w-6 text-right select-none mr-4 mt-1 opacity-50 group-hover:opacity-100 transition-opacity">19</span>
                <span className="text-pink-400 font-bold mt-1">cat</span>
                <span className="text-white ml-2 mt-1">&lt;&lt; 'EOF' &gt;</span>
                <span className="text-blue-300 ml-2 mt-1">payload.txt</span>
             </div>
-            <div className="flex items-start group focus-within:bg-white/[0.02] rounded px-1 -mx-1 py-1">
+            <div className="flex items-start group focus-within:bg-white/[0.02] rounded-sm px-1 -mx-1 py-1">
                <span className="text-slate-600 w-6 text-right select-none mr-4 opacity-0">20</span>
                <textarea 
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="I am looking to build a highly scalable infrastructure..."
-                  className="bg-transparent border-none outline-none text-slate-300 placeholder:text-slate-600 w-full min-h-[100px] resize-y"
+                  className="bg-transparent border-none outline-hidden text-slate-300 placeholder:text-slate-600 w-full min-h-[100px] resize-y"
                   disabled={status !== 'idle' && status !== 'error'}
                   required
                   spellCheck={false}
@@ -294,13 +294,13 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
             <div className="flex items-center relative mt-4 pt-4 border-t border-slate-800">
                <span className="text-slate-600 w-6 text-right select-none mr-4">23</span>
                {(status === 'idle' || status === 'error') ? (
-                  <button type="submit" className="flex items-center group cursor-pointer w-full text-left bg-transparent border-none outline-none">
+                  <button type="submit" className="flex items-center group cursor-pointer w-full text-left bg-transparent border-none outline-hidden">
                      <span className="text-pink-400 font-bold">./send</span>
                      <span className="text-slate-300 mx-2">--dispatch</span>
                      <span className="text-white transition-colors group-hover:text-green-400">
                        $NAME $EMAIL $REQUEST_FLAGS $(cat payload.txt)
                      </span>
-                     <span className="ml-auto flex items-center justify-center border border-slate-600 px-3 py-1 rounded text-xs text-slate-400 group-hover:bg-slate-800 group-hover:text-white transition-all group-hover:border-blue-500 group-hover:shadow-[0_0_10px_rgba(59,130,246,0.3)]">
+                     <span className="ml-auto flex items-center justify-center border border-slate-600 px-3 py-1 rounded-sm text-xs text-slate-400 group-hover:bg-slate-800 group-hover:text-white transition-all group-hover:border-blue-500 group-hover:shadow-[0_0_10px_rgba(59,130,246,0.3)]">
                         [EXECUTE]
                      </span>
                   </button>

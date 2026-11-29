@@ -10,7 +10,7 @@ const HtopBar: React.FC<{ label: string; percentage: number; colorClass: string 
   <div className="flex items-center text-xs sm:text-sm font-mono mb-1">
     <span className="w-12 text-slate-400 shrink-0">{label}</span>
     <span className="w-14 sm:w-16 text-slate-500 mr-2 shrink-0">[{percentage.toFixed(1)}%]</span>
-    <div className="flex-1 h-3 bg-slate-800 flex rounded overflow-hidden">
+    <div className="flex-1 h-3 bg-slate-800 flex rounded-sm overflow-hidden">
       <div className={`h-full ${colorClass}`} style={{ width: `${percentage}%` }}></div>
     </div>
   </div>
@@ -31,7 +31,7 @@ const LearningList: React.FC<LearningListProps> = ({ data }) => {
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="text-center mb-16">
           <p className="text-sm text-blue-500 font-mono font-bold mb-2">$ htop --filter learn</p>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50 drop-shadow-lg leading-tight">
+          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50 drop-shadow-lg leading-tight md:leading-none">
             Active Research
           </h2>
           <p className="mt-4 text-lg text-slate-600 dark:text-slate-400 font-mono">
@@ -79,7 +79,7 @@ const LearningList: React.FC<LearningListProps> = ({ data }) => {
                  <motion.div 
                    key={item.title}
                    {...animateProcessDelay(index)}
-                   className="flex items-start px-2 py-2 hover:bg-slate-800/50 rounded transition-colors group whitespace-nowrap sm:whitespace-normal"
+                   className="flex items-start px-2 py-2 hover:bg-slate-800/50 rounded-sm transition-colors group whitespace-nowrap sm:whitespace-normal"
                  >
                     <div className="w-12 sm:w-16 shrink-0 text-slate-500 group-hover:text-slate-300 pt-1">{pid}</div>
                     <div className="w-16 sm:w-20 shrink-0 text-blue-400 pt-1">root</div>

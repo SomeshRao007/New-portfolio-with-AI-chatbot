@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Project } from '../types';
-import CoverFlowCarousel, { GalleryItem } from './ui/CoverFlowCarousel';
+import CoverFlowCarousel, { type GalleryItem } from './ui/CoverFlowCarousel';
 
 type ProjectsProps = {
   data: Project[];

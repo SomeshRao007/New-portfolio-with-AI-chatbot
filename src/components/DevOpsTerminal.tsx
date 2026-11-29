@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { SkillCategory, Skill } from '../types';
+import type { SkillCategory, Skill } from '../types';
 
 interface CommandOutput {
   command: string;
@@ -57,7 +57,7 @@ export const DevOpsTerminal: React.FC<DevOpsTerminalProps> = ({ skillCategories 
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mt-4 min-h-24 pb-4">
       {skills.map((skill, index) => (
         <div key={`${skill.name}-${index}`} 
-          className="bg-white/10 border border-white/20 rounded-xl p-4 flex flex-col items-center justify-center text-center hover:bg-white/20 transition-all duration-300 backdrop-blur-sm shadow-lg"
+          className="bg-white/10 border border-white/20 rounded-xl p-4 flex flex-col items-center justify-center text-center hover:bg-white/20 transition-all duration-300 backdrop-blur-xs shadow-lg"
         >
           {skill.icon ? (
             <img src={skill.icon} alt={skill.name} className="h-8 w-8 md:h-10 md:w-10 mb-3 object-contain" />
@@ -206,7 +206,7 @@ export const DevOpsTerminal: React.FC<DevOpsTerminalProps> = ({ skillCategories 
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="flex-1 bg-transparent border-none outline-none text-white font-mono placeholder-gray-700" 
+            className="flex-1 bg-transparent border-none outline-hidden text-white font-mono placeholder:text-gray-700" 
             placeholder="Type 'skills'..."
             spellCheck="false"
             autoComplete="off"

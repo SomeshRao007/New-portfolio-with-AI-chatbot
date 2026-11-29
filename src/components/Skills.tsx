@@ -1,5 +1,5 @@
 import React from 'react';
-import { SkillCategory } from '../types';
+import type { SkillCategory } from '../types';
 import { DevOpsTerminal } from './DevOpsTerminal';
 
 type SkillsProps = {
@@ -20,6 +20,11 @@ const Skills: React.FC<SkillsProps> = ({ data }) => {
         </div>
 
         {/* --- Unified Terminal Interface --- */}
+        <ul className="sr-only">
+          {data.flatMap((category) => category.skills).map((skill) => (
+            <li key={skill.name}>{skill.name}</li>
+          ))}
+        </ul>
         <DevOpsTerminal skillCategories={data} />
 
       </div>

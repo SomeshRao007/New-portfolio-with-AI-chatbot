@@ -6,6 +6,13 @@ type CertificationsProps = {
   data: Certification[];
 };
 
+// Deterministic (not Math.random) so server and client render the same HTML.
+const hash = (s: string) => {
+  let h = 2166136261;
+  for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return h >>> 0;
+};
+
 const BadgeCard: React.FC<{ cert: Certification; index: number }> = ({ cert, index }) => {
   const [isFlipped, setIsFlipped] = useState(false);
   const inProgress = cert.title.toLowerCase().includes('preparing');
@@ -53,7 +60,7 @@ const BadgeCard: React.FC<{ cert: Certification; index: number }> = ({ cert, ind
              </div>
              
              <p className="text-slate-400 text-xs font-mono uppercase tracking-wider">{cert.issuer}</p>
-             <p className="text-slate-600 font-mono text-[10px] mt-1 shrink-0 break-all">{Math.random().toString(36).substring(2, 15).toUpperCase()}</p>
+             <p className="text-slate-600 font-mono text-[10px] mt-1 shrink-0 break-all">{(hash(`${cert.title}-${index}`).toString(36) + hash(cert.title).toString(36)).substring(0, 13).toUpperCase()}</p>
           </div>
         </div>
 
@@ -69,7 +76,7 @@ const BadgeCard: React.FC<{ cert: Certification; index: number }> = ({ cert, ind
            {/* Mock Barcode */}
            <div className="w-full flex justify-between h-12 mb-4 px-2 opacity-50">
               {Array.from({length: 20}).map((_, i) => (
-                <div key={i} className={`h-full bg-black ${Math.random() > 0.5 ? 'w-2' : 'w-1'}`}></div>
+                <div key={i} className={`h-full bg-black ${(hash(cert.title) >>> i) & 1 ? 'w-2' : 'w-1'}`}></div>
               ))}
            </div>
            
@@ -77,7 +84,7 @@ const BadgeCard: React.FC<{ cert: Certification; index: number }> = ({ cert, ind
              href={cert.link} 
              target="_blank" 
              rel="noopener noreferrer"
-             className="mt-auto block w-full py-2 bg-blue-600 text-white font-bold rounded hover:bg-blue-700 transition-[background-color] relative z-20"
+             className="mt-auto block w-full py-2 bg-blue-600 text-white font-bold rounded-sm hover:bg-blue-700 transition-[background-color] relative z-20"
              onClick={(e) => e.stopPropagation()} // Let the user actually click the link without flipping back
            >
              VERIFY CREDENTIAL

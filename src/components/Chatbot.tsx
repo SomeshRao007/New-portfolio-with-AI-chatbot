@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { GoogleGenAI, LiveServerMessage, Modality, Blob } from '@google/genai';
+import { GoogleGenAI, type LiveServerMessage, Modality, type Blob } from '@google/genai';
 import type { ChatMessage } from '../types';
 import { MicrophoneIcon, XMarkIcon, ChatBubbleOvalLeftEllipsisIcon, PaperAirplaneIcon } from '@heroicons/react/24/solid';
 import { OrbVisualizer } from './OrbVisualizer';
@@ -11,7 +11,8 @@ const MAX_REQUESTS = 5; // Max requests per window
 let _ai: GoogleGenAI | null = null;
 
 function getAI(): GoogleGenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY;
+  // Phase 2 moves Gemini calls to /api — key never ships to the browser
+  const apiKey = undefined as string | undefined;
   if (!apiKey) return null;
   if (!_ai) {
     _ai = new GoogleGenAI({ apiKey });
@@ -168,7 +169,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
 
     const ai = getAI();
     if (!ai) {
-      setHistory(prev => [...prev, { role: 'model', text: "⚠️ Chatbot unavailable: GEMINI_API_KEY is not configured." }]);
+      setHistory(prev => [...prev, { role: 'model', text: "⚠️ Jarvis is offline right now." }]);
       return;
     }
 
@@ -363,7 +364,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
     <>
       <button
         onClick={toggleOpen}
-        className="fixed bottom-6 right-6 w-16 h-16 bg-[#0d1117]/80 backdrop-blur-md text-blue-400 border border-blue-500/50 rounded-full shadow-[0_0_15px_rgba(59,130,246,0.3)] flex items-center justify-center hover:bg-blue-900/50 hover:text-blue-300 transition-all transform hover:scale-110 focus:outline-none z-50 group"
+        className="fixed bottom-6 right-6 w-16 h-16 bg-[#0d1117]/80 backdrop-blur-md text-blue-400 border border-blue-500/50 rounded-full shadow-[0_0_15px_rgba(59,130,246,0.3)] flex items-center justify-center hover:bg-blue-900/50 hover:text-blue-300 transition-all transform hover:scale-110 focus:outline-hidden z-50 group"
         aria-label="Open Chatbot"
       >
         {/* Adds a slight scanning line effect on hover */}
@@ -380,7 +381,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
                <h3 className="font-bold text-sm tracking-wider">JARVIS_TERMINAL</h3>
             </div>
-            <button onClick={toggleOpen} className="hover:bg-slate-700 hover:text-white p-1 rounded transition-colors">
+            <button onClick={toggleOpen} className="hover:bg-slate-700 hover:text-white p-1 rounded-sm transition-colors">
               <XMarkIcon className="w-5 h-5" />
             </button>
           </header>
@@ -406,7 +407,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
                  {getStatusText()}
              </p>
              <div className="flex items-center gap-2">
-                <form onSubmit={handleTextSubmit} className="flex-grow flex items-center">
+                <form onSubmit={handleTextSubmit} className="grow flex items-center">
                     <span className="text-green-500 mr-2 font-bold select-none">&gt;</span>
                     <input
                         type="text"
@@ -415,12 +416,12 @@ const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
                         placeholder="Enter command..."
                         maxLength={500}
                         disabled={isLive || isReplying}
-                        className="w-full bg-transparent border-none text-slate-200 placeholder-slate-600 focus:outline-none focus:ring-0 disabled:opacity-50 text-sm"
+                        className="w-full bg-transparent border-none text-slate-200 placeholder:text-slate-600 focus:outline-hidden focus:ring-0 disabled:opacity-50 text-sm"
                     />
                     <button
                         type="submit"
                         disabled={isLive || isReplying || !textInput.trim()}
-                        className="w-8 h-8 flex-shrink-0 flex items-center justify-center text-slate-500 hover:text-blue-400 disabled:text-slate-700 disabled:cursor-not-allowed transition-colors"
+                        className="w-8 h-8 shrink-0 flex items-center justify-center text-slate-500 hover:text-blue-400 disabled:text-slate-700 disabled:cursor-not-allowed transition-colors"
                         aria-label="Send message"
                     >
                         <PaperAirplaneIcon className="w-4 h-4" />
@@ -429,7 +430,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ systemInstruction }) => {
                 <div className="w-px h-6 bg-slate-700 mx-1"></div>
                 <button
                     onClick={toggleConversation}
-                    className={`w-10 h-10 flex-shrink-0 rounded flex items-center justify-center transition-all duration-300 border ${
+                    className={`w-10 h-10 shrink-0 rounded-sm flex items-center justify-center transition-all duration-300 border ${
                         isLive 
                         ? 'border-red-500/50 bg-red-900/30 text-red-500 hover:bg-red-900/50 shadow-[0_0_10px_rgba(239,68,68,0.2)]' 
                         : 'border-slate-700 bg-slate-800 text-slate-400 hover:text-blue-400 hover:border-blue-500/50'

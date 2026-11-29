@@ -156,7 +156,7 @@ const Hero: React.FC<HeroProps> = ({ data }) => {
         <div className="md:col-span-3 text-center md:text-left">          
           <BlurInText 
             text={data.bio}
-            className="mt-6 text-xl md:text-2xl text-slate-600 dark:text-slate-400 font-medium leading-relaxed"
+            className="mt-6 text-xl md:text-2xl text-slate-600 dark:text-slate-400 font-medium leading-relaxed md:leading-8"
           />
 
           <div className="mt-8 flex justify-center md:justify-start items-center space-x-4">

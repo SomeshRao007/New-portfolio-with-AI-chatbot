@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/solid';
 import ThemeToggle from './ThemeToggle';
+import { ThemeProvider } from '../hooks/useTheme';
 
 type HeaderProps = {
   name: string;
@@ -19,30 +20,30 @@ const Header: React.FC<HeaderProps> = ({ name }) => {
   }, []);
   
   useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? 'hidden' : 'auto';
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
   }, [isMenuOpen]);
 
   const navLinks = [
-    { href: '#home', label: 'Home' },
-    { href: '#skills', label: 'Skills' },
-    { href: '#timeline', label: 'Timeline' },
-    { href: '#projects', label: 'Projects' },
-    { href: '#certifications', label: 'Certifications' },
-    { href: '#testimonials', label: 'Testimonials' },
-    { href: '#learning', label: 'Learning' },
-    { href: '#contact', label: 'Contact' },
+    { href: '/#home', label: 'Home' },
+    { href: '/#skills', label: 'Skills' },
+    { href: '/#timeline', label: 'Timeline' },
+    { href: '/#projects', label: 'Projects' },
+    { href: '/#certifications', label: 'Certifications' },
+    { href: '/#testimonials', label: 'Testimonials' },
+    { href: '/#learning', label: 'Learning' },
+    { href: '/#contact', label: 'Contact' },
   ];
 
   return (
-    <>
+    <ThemeProvider>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled || isMenuOpen ? 'bg-white/80 backdrop-blur-sm shadow-md dark:bg-slate-900/80' : 'bg-transparent'
+          isScrolled || isMenuOpen ? 'bg-white/80 backdrop-blur-xs shadow-md dark:bg-slate-900/80' : 'bg-transparent'
         }`}
       >
         <div className="container mx-auto px-4 md:px-8">
           <div className="flex justify-between items-center h-20">
-            <a href="#home" className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+            <a href="/#home" className="text-2xl font-bold text-blue-600 dark:text-blue-400">
               {name}
             </a>
             <nav className="hidden md:flex items-center space-x-6">
@@ -100,7 +101,7 @@ const Header: React.FC<HeaderProps> = ({ name }) => {
             </div>
         </div>
       </div>
-    </>
+    </ThemeProvider>
   );
 };
 

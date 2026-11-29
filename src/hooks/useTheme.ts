@@ -10,27 +10,19 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window !== 'undefined') {
-      const storedTheme = localStorage.getItem('theme');
-      if (storedTheme === 'dark' || storedTheme === 'light') {
-        return storedTheme;
-      }
-      // Default to dark mode if no theme is stored.
-      return 'dark';
-    }
-    return 'dark';
-  });
+  const [theme, setTheme] = useState<Theme>('dark');
 
+  // The inline head script already set the class on <html>; sync state to it after hydration.
   useEffect(() => {
-    const root = window.document.documentElement;
-    root.classList.remove('light', 'dark');
-    root.classList.add(theme);
-    localStorage.setItem('theme', theme);
-  }, [theme]);
+    setTheme(document.documentElement.classList.contains('light') ? 'light' : 'dark');
+  }, []);
 
   const toggleTheme = () => {
-    setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));
+    const next: Theme = theme === 'light' ? 'dark' : 'light';
+    document.documentElement.classList.remove('light', 'dark');
+    document.documentElement.classList.add(next);
+    localStorage.setItem('theme', next);
+    setTheme(next);
   };
 
   const value = useMemo(() => ({ theme, toggleTheme }), [theme]);
