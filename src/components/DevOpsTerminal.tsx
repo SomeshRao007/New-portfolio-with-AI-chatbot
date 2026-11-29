@@ -60,7 +60,7 @@ export const DevOpsTerminal: React.FC<DevOpsTerminalProps> = ({ skillCategories 
           className="bg-white/10 border border-white/20 rounded-xl p-4 flex flex-col items-center justify-center text-center hover:bg-white/20 transition-all duration-300 backdrop-blur-xs shadow-lg"
         >
           {skill.icon ? (
-            <img src={skill.icon} alt={skill.name} className="h-8 w-8 md:h-10 md:w-10 mb-3 object-contain" />
+            <img loading="lazy" src={skill.icon} alt={skill.name} className="h-8 w-8 md:h-10 md:w-10 mb-3 object-contain" />
           ) : (
              <div className="h-8 w-8 mb-3 bg-white/30 rounded-full"></div>
           )}

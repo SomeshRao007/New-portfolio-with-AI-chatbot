@@ -53,7 +53,7 @@ const BadgeCard: React.FC<{ cert: Certification; index: number }> = ({ cert, ind
              {/* Certificate Logo */}
              <div className="w-24 h-24 sm:w-32 sm:h-32 p-2 bg-white rounded-xl shadow-inner flex items-center justify-center mb-4">
                {cert.imageUrl ? (
-                 <img src={cert.imageUrl} alt={cert.title} className="max-w-full max-h-full object-contain" />
+                 <img loading="lazy" src={cert.imageUrl} alt={cert.title} className="max-w-full max-h-full object-contain" />
                ) : (
                  <span className="text-slate-400 font-bold">NO IMG</span>
                )}

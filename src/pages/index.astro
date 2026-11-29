@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import { INITIAL_DATA } from '@/constants';
 import BlueprintGrid from '@/components/BlueprintGrid';
 import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import Footer from '@/components/Footer.astro';
 import Chatbot from '@/components/Chatbot';
 import IntroScreen from '@/components/IntroScreen';
 import {
@@ -26,7 +26,6 @@ const projects = entries.map(({ id, data }) => ({
   title: data.title,
   description: data.description,
   imageUrl: data.image,
-  githubUrl: data.github,
   href: !data.draft || import.meta.env.DEV ? `/projects/${id}` : (data.github ?? '#'),
 }));
 

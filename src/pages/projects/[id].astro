@@ -1,9 +1,11 @@
 ---
+import { readFile } from 'node:fs/promises';
 import { getCollection, render } from 'astro:content';
+import { imageMetadata } from 'astro/assets/utils';
 import Base from '@/layouts/Base.astro';
 import { INITIAL_DATA } from '@/constants';
 import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import Footer from '@/components/Footer.astro';
 import Chatbot from '@/components/Chatbot';
 
 export async function getStaticPaths() {
@@ -12,8 +14,10 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { title, description, image, github } = entry.data;
+const { title, description, image } = entry.data;
 const { Content } = await render(entry);
+// Pages are prerendered from the project root, so public/ is readable here. Width/height stop the layout shift.
+const size = image && (await imageMetadata(await readFile(`public${image}`), image));
 const { personalInfo } = INITIAL_DATA;
 ---
 
@@ -24,18 +28,10 @@ const { personalInfo } = INITIAL_DATA;
       <article class="max-w-3xl mx-auto pt-10 md:pt-20">
         <a href="/#projects" class="text-sm font-mono text-blue-600 dark:text-blue-400 hover:underline">← All projects</a>
         <h1 class="mt-6 mb-6 text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50">{title}</h1>
-        {image && <img src={image} alt={title} class="w-full max-h-96 rounded-2xl border border-slate-700/50 mb-8 object-cover" />}
+        {size && <img src={image} alt={title} width={size.width} height={size.height} class="w-full max-h-96 rounded-2xl border border-slate-700/50 mb-8 object-cover" />}
         <div class="story">
           <Content />
-          {github && (
-            <p>
-              <a href={github} target="_blank" rel="noopener noreferrer">View {title} on GitHub</a>
-            </p>
-          )}
         </div>
-        <p class="mt-10 italic">
-          Curious how it works under the hood? Open the chat (bottom-right) and ask Jarvis about {title}.
-        </p>
       </article>
     </main>
     <Footer name={personalInfo.name} />

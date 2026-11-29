@@ -71,7 +71,7 @@ const TestimonialLog: React.FC<{ testimonial: Testimonial; index: number }> = ({
         {/* Source Avatar Block */}
         <div className="shrink-0 flex flex-col items-center gap-2 w-20">
            {testimonial.imgSrc ? (
-              <img src={testimonial.imgSrc} alt={testimonial.author} className="w-12 h-12 rounded-sm bg-slate-800 object-cover grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all border border-slate-700" />
+              <img loading="lazy" src={testimonial.imgSrc} alt={testimonial.author} className="w-12 h-12 rounded-sm bg-slate-800 object-cover grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all border border-slate-700" />
            ) : (
               <div className="w-12 h-12 rounded-sm bg-slate-800 flex items-center justify-center text-slate-500 border border-slate-700">USER</div>
            )}

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { persist } from '@/lib/utils';
 
 const BOOT_LINES: [string, string, boolean][] = [
   // [dmesg timestamp, message, shows OK]
@@ -75,11 +76,12 @@ const BootScreen: React.FC<{ onEnter: () => void }> = ({ onEnter }) => {
 };
 
 const IntroScreen: React.FC = () => {
-  const [visible, setVisible] = useState(() => sessionStorage.getItem('introSeen') !== '1');
+  // The head boot script sets this class from sessionStorage, so this never touches storage itself.
+  const [visible, setVisible] = useState(() => !document.documentElement.classList.contains('intro-seen'));
   if (!visible) return null;
 
   const onEnter = () => {
-    sessionStorage.setItem('introSeen', '1');
+    persist('sessionStorage', 'introSeen', '1');
     document.documentElement.classList.add('intro-seen');
     setVisible(false);
   };

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import { persist } from '@/lib/utils';
 
 type Theme = 'light' | 'dark';
 
@@ -21,7 +22,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const next: Theme = theme === 'light' ? 'dark' : 'light';
     document.documentElement.classList.remove('light', 'dark');
     document.documentElement.classList.add(next);
-    localStorage.setItem('theme', next);
+    persist('localStorage', 'theme', next);
     setTheme(next);
   };
 

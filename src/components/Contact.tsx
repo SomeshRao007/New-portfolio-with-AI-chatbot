@@ -134,7 +134,7 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
                    rel="noopener noreferrer" 
                    className="w-12 h-12 rounded-full border border-slate-700 bg-slate-900/80 flex items-center justify-center hover:bg-blue-600 hover:border-blue-400 transition-all shadow-lg group"
                  >
-                   <img src={link.iconSrc} alt={link.name} className="h-5 w-5 brightness-0 invert opacity-70 group-hover:opacity-100 transition-opacity" />
+                   <img loading="lazy" src={link.iconSrc} alt={link.name} className="h-5 w-5 brightness-0 invert opacity-70 group-hover:opacity-100 transition-opacity" />
                  </a>
                ))}
             </div>
@@ -160,7 +160,7 @@ const Contact: React.FC<ContactProps> = ({ formspreeEndpoint }) => {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-2 text-slate-300 overflow-x-auto relative">
+          <form method="post" action={formspreeEndpoint} onSubmit={handleSubmit} className="p-6 md:p-8 space-y-2 text-slate-300 overflow-x-auto relative">
             
             {/* Overlay if success */}
             {status === 'success' && (

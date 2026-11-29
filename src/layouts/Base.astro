@@ -16,8 +16,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
 
 // Astro hashes bundled scripts only; an is:inline script needs its hash registered by hand.
-const bootScript = `document.documentElement.classList.add(localStorage.getItem('theme') === 'light' ? 'light' : 'dark');
-if (sessionStorage.getItem('introSeen') === '1') document.documentElement.classList.add('intro-seen');`;
+// try: storage access throws when the browser blocks it; fall back to dark theme and show the intro.
+const bootScript = `var c = document.documentElement.classList, light = false;
+try {
+  light = localStorage.getItem('theme') === 'light';
+  if (sessionStorage.getItem('introSeen') === '1') c.add('intro-seen');
+} catch (e) {}
+c.add(light ? 'light' : 'dark');`;
 Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(bootScript).digest('base64')}`);
 // React/framer-motion emit style="" attributes in server HTML; attributes only, never <style> or scripts.
 Astro.csp?.insertStyleResource({ resource: "'unsafe-inline'", kind: 'attribute' });
